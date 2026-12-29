@@ -111,10 +111,42 @@
       "</div>";
   }
 
+
+  /* ---------- brand icons for social platforms (inline SVG, brand colours) ---------- */
+  var brandCount = 0;
+  function brandIcon(name) {
+    var id = "bg" + (++brandCount);
+    var c = function (fill) { return '<circle cx="12" cy="12" r="12" fill="' + fill + '"/>'; };
+    var grad = function (stops) {
+      return '<defs><linearGradient id="' + id + '" x1="0" y1="1" x2="1" y2="0">' + stops + "</linearGradient></defs>";
+    };
+    var svg = function (inner) { return '<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">' + inner + "</svg>"; };
+    switch (name) {
+      case "YouTube":
+        return svg(c("#FF0000") + '<rect x="5" y="7.5" width="14" height="9" rx="2.6" fill="#fff"/><path d="M10.6 9.8v4.4l3.8-2.2z" fill="#FF0000"/>');
+      case "Facebook":
+        return svg(c("#1877F2") + '<path fill="#fff" d="M13.4 20v-6.2h2.1l.4-2.5h-2.5V9.8c0-.7.3-1.2 1.3-1.2h1.3V6.4c-.3 0-1.1-.1-2-.1-2 0-3.3 1.2-3.3 3.4v1.6H8.5v2.5h2.2V20z"/>');
+      case "Instagram":
+        return svg(grad('<stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/>') +
+          '<circle cx="12" cy="12" r="12" fill="url(#' + id + ')"/><rect x="6.3" y="6.3" width="11.4" height="11.4" rx="3.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.3" cy="8.7" r=".9" fill="#fff"/>');
+      case "Spotify":
+        return svg(c("#1DB954") + '<g fill="none" stroke="#121212" stroke-linecap="round"><path d="M6.8 9.4c3.6-1.1 7.5-.8 10.6 1" stroke-width="1.9"/><path d="M7.4 12.4c3-.8 6.2-.5 8.8.9" stroke-width="1.6"/><path d="M8 15.2c2.4-.6 4.8-.4 6.9.7" stroke-width="1.3"/></g>');
+      case "Audiomack":
+        return svg(c("#FFA200") + '<g fill="#fff"><rect x="5.6" y="11" width="1.5" height="3" rx=".75"/><rect x="8.1" y="9" width="1.5" height="7" rx=".75"/><rect x="10.6" y="6.8" width="1.5" height="10.4" rx=".75"/><rect x="13.1" y="8.6" width="1.5" height="7.8" rx=".75"/><rect x="15.6" y="10.2" width="1.5" height="4.6" rx=".75"/><rect x="18.1" y="11.4" width="1.3" height="2.2" rx=".65"/></g>');
+      case "Apple Music":
+        return svg(grad('<stop offset="0" stop-color="#FA233B"/><stop offset="1" stop-color="#FB5C74"/>') +
+          '<circle cx="12" cy="12" r="12" fill="url(#' + id + ')"/><g fill="#fff"><path d="M9.6 8.4l6.6-1.6v1.6l-6.6 1.6z"/><rect x="9.6" y="8.6" width="1.3" height="7.6"/><rect x="14.9" y="7.2" width="1.3" height="7.8"/><circle cx="8.9" cy="16.2" r="1.9"/><circle cx="14.2" cy="15" r="1.9"/></g>');
+      case "TikTok":
+        return svg(c("#000") + '<path fill="#25F4EE" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z" transform="translate(-.6 -.4)"/><path fill="#FE2C55" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z" transform="translate(.6 .4)"/><path fill="#fff" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z"/>');
+      default:
+        return "";
+    }
+  }
+
   function socialItems(cls) {
     return (S.social || []).filter(function (s) { return filled(s.url); }).map(function (s) {
       return '<a class="' + cls + '" href="' + esc(s.url) + '" target="_blank" rel="noopener">' +
-        '<span class="badge" aria-hidden="true">' + esc(s.short) + "</span>" + esc(s.name) +
+        (brandIcon(s.name) ? '<span class="badge badge-brand" aria-hidden="true">' + brandIcon(s.name) + "</span>" : '<span class="badge" aria-hidden="true">' + esc(s.short) + "</span>") + esc(s.name) +
         '<span class="visually-hidden"> (opens in a new tab)</span></a>';
     });
   }
