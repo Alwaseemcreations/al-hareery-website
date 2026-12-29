@@ -596,7 +596,7 @@ dialog.lightbox .icon-btn { position: fixed; top: 16px; right: 16px; }
 
 /* ---------- Short audio player ---------- */
 .mini-player {
-  display: flex; align-items: center; gap: 14px; max-width: 460px;
+  display: flex; align-items: center; gap: 14px; max-width: 460px; text-align: left;
   padding: 10px 18px 10px 10px; border-radius: 999px;
   background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
