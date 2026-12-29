@@ -97,9 +97,10 @@ window.SITE = {
   hasbyRobby: {
     tagline: "A prayer group associated with Sheik Ebunoluwapo Al-Hareery.",
     description: "",           // 1–3 sentences about the group
-    headerImage: "",           // e.g. "assets/images/mosque/mosque-front.jpg"
+    headerImage: "assets/images/mosque/prayer-hall.jpg",   // banner at the top of the page
+    cardImage: "assets/images/mosque/exterior-thumb.jpg",  // picture on the homepage card
     mosque: {
-      name: "",                // mosque name — leave "" to show the heading "Our Mosque"
+      name: "Masjid Hasby Rabby",  // as written on the mosque building
       address: "93 Suberu Oje Road, Casso, Lagos State",
       mapsUrl: "https://maps.app.goo.gl/WgemdCGoWvHT1ci18",
       times: [
@@ -116,7 +117,13 @@ window.SITE = {
     joinText: "",              // how to join, in a sentence or two
     whatsapp: "",              // optional WhatsApp group link
     gallery: [
-      // { src: "assets/images/mosque/photo-1.jpg", alt: "Describe the photo" },
+      // "thumb" is the small picture in the grid; "src" is the large one that opens when tapped
+      { src: "assets/images/mosque/exterior.jpg", thumb: "assets/images/mosque/exterior-thumb.jpg", alt: "Masjid Hasby Rabby from outside" },
+      { src: "assets/images/mosque/mihrab.jpg", thumb: "assets/images/mosque/mihrab-thumb.jpg", alt: "The mihrab and minbar, with the HRIGF emblem" },
+      { src: "assets/images/mosque/prayer-hall.jpg", thumb: "assets/images/mosque/prayer-hall-thumb.jpg", alt: "The prayer hall looking towards the mihrab" },
+      { src: "assets/images/mosque/prayer-hall-2.jpg", thumb: "assets/images/mosque/prayer-hall-2-thumb.jpg", alt: "The prayer hall with its patterned arch windows" },
+      { src: "assets/images/mosque/prayer-hall-3.jpg", thumb: "assets/images/mosque/prayer-hall-3-thumb.jpg", alt: "The prayer hall seen from the front, with calligraphy on the far wall" },
+      { src: "assets/images/mosque/calligraphy.jpg", thumb: "assets/images/mosque/calligraphy-thumb.jpg", alt: "Illuminated Arabic calligraphy panel" }
     ]
   },
 

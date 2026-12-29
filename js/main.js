@@ -475,7 +475,7 @@
     if (!el) return;
     if (!photos || !photos.length) { (el.closest("[data-hide-empty]") || el).hidden = true; return; }
     el.innerHTML = photos.map(function (p, i) {
-      return '<button type="button" data-lightbox="' + esc(p.src) + '" data-alt="' + esc(p.alt) + '"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" width="400" height="400"></button>';
+      return '<button type="button" data-lightbox="' + esc(p.src) + '" data-alt="' + esc(p.alt) + '"><img src="' + esc(p.thumb || p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" width="400" height="400"></button>';
     }).join("");
   }
   function initLightbox() {
@@ -554,6 +554,16 @@
     }
   }
 
+  /* ---------- picture on a homepage card ---------- */
+  function renderPanelImages() {
+    $all("[data-panel-image]").forEach(function (el) {
+      var src = get(el.getAttribute("data-panel-image"));
+      if (!filled(src)) return;
+      el.insertAdjacentHTML("beforeend", '<img src="' + esc(src) + '" alt="" loading="lazy">');
+      var mark = $(".panel-mark", el); if (mark) mark.hidden = true;
+    });
+  }
+
   /* ---------- homepage extras ---------- */
   function renderHomeExtras() {
     var st = $("#home-stats");
@@ -629,6 +639,7 @@
   renderMadrasah();
   renderPrayerBook();
   renderHomeExtras();
+  renderPanelImages();
   initTabs();
   initLightbox();
   initReveal();
