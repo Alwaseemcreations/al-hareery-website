@@ -608,7 +608,7 @@ dialog.lightbox .icon-btn { position: fixed; top: 16px; right: 16px; }
 .mp-btn svg { width: 20px; height: 20px; }
 .mp-btn svg path { transform: translateX(1px); }
 .mp-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.mp-title { font-weight: 600; font-size: .98rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-title { font-weight: 600; font-size: .98rem; line-height: 1.25; }
 .mp-bar { display: block; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
 .mp-fill { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s linear; }
 .mp-time { font-variant-numeric: tabular-nums; font-size: .88rem; color: var(--muted); flex: none; }
