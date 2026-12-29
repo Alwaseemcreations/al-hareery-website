@@ -163,3 +163,14 @@ js/content.js     ← ALL editable content
 js/main.js        ← behaviour (menu, theme, books, players) — no need to edit
 assets/           ← images and files
 ```
+
+
+---
+
+## 6. SEO (Google and link previews)
+
+Already set up on every page: unique title and description, a canonical link, a WhatsApp/Facebook preview image (`assets/images/og-image.jpg`), and Google structured data (the Sheik as a Person with his social accounts, his books, Masjid Hasby Rabby and the Madrasah with their address).
+
+The site address is currently `https://alwaseemcreations.github.io/al-hareery-website/`. **When the custom domain is connected**, replace that address with the new domain everywhere (all `.html` files, `sitemap.xml`, `robots.txt`) using Find and Replace in VS Code, then submit the new sitemap in Google Search Console.
+
+Google Search Console (free): search.google.com/search-console → Add property → URL prefix → paste the site address → verify with the "HTML tag" method (send the tag to your developer to add) → Sitemaps → submit `sitemap.xml`.
