@@ -136,6 +136,8 @@
       case "Apple Music":
         return svg(grad('<stop offset="0" stop-color="#FA233B"/><stop offset="1" stop-color="#FB5C74"/>') +
           '<circle cx="12" cy="12" r="12" fill="url(#' + id + ')"/><g fill="#fff"><path d="M9.6 8.4l6.6-1.6v1.6l-6.6 1.6z"/><rect x="9.6" y="8.6" width="1.3" height="7.6"/><rect x="14.9" y="7.2" width="1.3" height="7.8"/><circle cx="8.9" cy="16.2" r="1.9"/><circle cx="14.2" cy="15" r="1.9"/></g>');
+      case "WhatsApp":
+        return svg(c("#25D366") + '<path fill="#fff" d="M12 5.2a6.7 6.7 0 0 0-5.8 10.1l-.9 3.4 3.5-.9A6.7 6.7 0 1 0 12 5.2zm0 12.2c-1 0-2-.3-2.9-.8l-.2-.1-2 .5.5-2-.1-.2A5.5 5.5 0 1 1 12 17.4zm3-4.1c-.2-.1-1-.5-1.1-.5-.2-.1-.3-.1-.4.1l-.5.6c-.1.1-.2.1-.4 0a4.5 4.5 0 0 1-2.2-1.9c-.2-.3.2-.3.5-1 .1-.1 0-.2 0-.3l-.5-1.2c-.1-.3-.3-.3-.4-.3h-.3a.6.6 0 0 0-.5.2c-.2.2-.7.6-.7 1.5s.7 1.8.8 1.9c.1.1 1.4 2.1 3.3 2.9 1.2.5 1.7.6 2.3.5.4-.1 1-.4 1.2-.8.1-.4.1-.7.1-.8-.1 0-.2-.1-.4-.2z"/>');
       case "TikTok":
         return svg(c("#000") + '<path fill="#25F4EE" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z" transform="translate(-.6 -.4)"/><path fill="#FE2C55" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z" transform="translate(.6 .4)"/><path fill="#fff" d="M12.4 5.6h2.1c.2 1.6 1.4 2.9 3 3.1v2.1c-1.1 0-2.1-.3-3-.9v4.6a4 4 0 1 1-4-4l.6.1v2.2a1.9 1.9 0 1 0 1.3 1.8z"/>');
       default:
@@ -156,6 +158,7 @@
     if (!mount) return;
     var year = new Date().getFullYear();
     var socials = socialItems("").map(function (a) { return "<li class=\"footer-social\">" + a + "</li>"; }).join("");
+    if (S.whatsapp && filled(S.whatsapp.number)) socials += '<li class="footer-social"><a href="' + esc(waUrl("As-salamu alaykum Sheik, I am contacting you from your website.")) + '" target="_blank" rel="noopener"><span class="badge badge-brand" aria-hidden="true">' + brandIcon("WhatsApp") + "</span>WhatsApp<span class=\"visually-hidden\"> (opens in a new tab)</span></a></li>";
     mount.outerHTML =
       '<footer class="site-footer">' + pattern() + '<div class="container">' +
         '<div class="footer-grid">' +
@@ -272,6 +275,24 @@
       var ok = document.execCommand("copy");
       document.body.removeChild(t); return ok;
     } catch (e) { return false; }
+  }
+
+  /* ---------- WhatsApp chat buttons ---------- */
+  function waUrl(msg) {
+    var W = S.whatsapp || {};
+    return "https://wa.me/" + String(W.number || "").replace(/\D/g, "") + (msg ? "?text=" + encodeURIComponent(msg) : "");
+  }
+  function initWhatsApp() {
+    var W = S.whatsapp || {}, on = filled(W.number);
+    $all("[data-whatsapp-chat]").forEach(function (a) {
+      if (!on) { a.hidden = true; return; }
+      a.setAttribute("href", waUrl(a.getAttribute("data-whatsapp-chat")));
+      if (!a.querySelector(".badge-brand")) a.insertAdjacentHTML("afterbegin", '<span class="wa-icon" aria-hidden="true">' + brandIcon("WhatsApp") + "</span>");
+    });
+    $all("[data-whatsapp-text]").forEach(function (el) {
+      if (!on) { el.hidden = true; return; }
+      el.textContent = W.display || W.number;
+    });
   }
 
   /* ---------- social / platform lists ---------- */
@@ -657,6 +678,7 @@
   decorate();
   bindContent();
   initEmail();
+  initWhatsApp();
   renderSocial();
   initEmbeds();
   renderFeaturedAudio();

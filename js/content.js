@@ -23,6 +23,12 @@ window.SITE = {
      The site joins these parts into: user@domain                          */
   email: { user: "iyushau17", domain: "gmail.com" },
 
+  /* ---------- WhatsApp ----------
+     number: country code + number, digits only (no +, no spaces).
+     display: how the number is shown on the site.
+     Leave number "" to hide every WhatsApp button.                      */
+  whatsapp: { number: "2348174800101", display: "+234 817 480 0101" },
+
   /* ---------- Social links ----------
      To add a platform, copy one line and change name, url and short.
      "short" is the 1–2 letters shown in the round badge.
