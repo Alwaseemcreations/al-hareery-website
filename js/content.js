@@ -76,6 +76,16 @@ window.SITE = {
        date: "2026-12-01"
      },
   */
+  /* ---------- Short audio played on the website ----------
+     Shown as a "tap to play" player on the homepage and Lectures page.
+     To replace it, put a new MP3 in assets/audio/ and change "file" and "duration".
+     Leave file "" to hide the player. */
+  featuredAudio: {
+    title: "A short lecture by the Sheik",
+    file: "assets/audio/short-lecture.mp3",
+    duration: "0:29"
+  },
+
   lectures: {
     youtubePlaylist: "https://www.youtube.com/embed/videoseries?list=UU5sTAiSW4FrmOBPI5FCHdwQ",
     spotifyArtist:   "https://open.spotify.com/embed/artist/1WkVVBvluOJmGQEnQhH2hx",

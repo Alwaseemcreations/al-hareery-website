@@ -281,6 +281,47 @@
     });
   }
 
+
+  /* ---------- featured short audio (tap to play) ---------- */
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + (t % 60 < 10 ? "0" : "") + (t % 60); }
+  function renderFeaturedAudio() {
+    var A = S.featuredAudio || {};
+    $all("[data-render='featured-audio']").forEach(function (el) {
+      if (!filled(A.file)) { el.hidden = true; return; }
+      el.innerHTML =
+        '<div class="mini-player">' +
+          '<button class="mp-btn" type="button" aria-label="Play: ' + esc(A.title) + '">' + I.play + "</button>" +
+          '<div class="mp-info"><span class="mp-title">' + esc(A.title) + "</span>" +
+            '<span class="mp-bar" aria-hidden="true"><span class="mp-fill"></span></span></div>' +
+          '<span class="mp-time">' + esc(A.duration || "") + "</span>" +
+          '<audio preload="none" src="' + esc(A.file) + '"></audio>' +
+        "</div>";
+      var box = $(".mini-player", el), btn = $(".mp-btn", el), audio = $("audio", el),
+          fill = $(".mp-fill", el), time = $(".mp-time", el);
+      var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+      function paint(playing) {
+        btn.innerHTML = playing ? PAUSE : I.play;
+        btn.setAttribute("aria-label", (playing ? "Pause: " : "Play: ") + A.title);
+        box.classList.toggle("is-playing", playing);
+      }
+      btn.addEventListener("click", function () {
+        if (audio.paused) {
+          $all("audio").forEach(function (a) { if (a !== audio) a.pause(); });
+          var p = audio.play(); if (p && p.catch) p.catch(function () { paint(false); });
+        } else { audio.pause(); }
+      });
+      audio.addEventListener("play", function () { paint(true); });
+      audio.addEventListener("pause", function () { paint(false); });
+      audio.addEventListener("timeupdate", function () {
+        if (audio.duration) {
+          fill.style.width = (audio.currentTime / audio.duration * 100) + "%";
+          time.textContent = fmt(audio.duration - audio.currentTime);
+        }
+      });
+      audio.addEventListener("ended", function () { fill.style.width = "0%"; time.textContent = A.duration || fmt(audio.duration); audio.currentTime = 0; });
+    });
+  }
+
   /* ---------- lecture links (open the official platforms) ---------- */
   function socialUrl(name) {
     var s = (S.social || []).filter(function (x) { return x.name === name && filled(x.url); })[0];
@@ -581,6 +622,7 @@
   initEmail();
   renderSocial();
   initEmbeds();
+  renderFeaturedAudio();
   renderLectureItems();
   renderBooks();
   renderHasbyRobby();
