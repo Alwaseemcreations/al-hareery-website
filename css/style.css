@@ -653,3 +653,20 @@ dialog.lightbox::backdrop { background: rgba(6, 10, 26, .9); }
 .wa-icon { display: inline-flex; width: 22px; height: 22px; }
 .wa-icon svg { width: 100%; height: 100%; }
 .wa-number { font-size: .92rem; color: var(--muted); margin: 6px 0 0; }
+
+/* Compact contact card */
+.email-card .btn-lg { width: 100%; justify-content: center; min-height: 50px; padding: 12px 20px; font-size: 1rem; }
+.email-card .btn-whatsapp { margin-top: 10px; }
+.email-card .wa-number { text-align: center; }
+.email-card .or { margin: var(--s4) 0 8px; }
+.email-card .copy-row { flex-wrap: nowrap; }
+.email-card .email-text { flex: 1; min-width: 0; font-size: .92rem; padding: 9px 12px; }
+.email-card .copy-row .btn { min-height: 42px; padding: 8px 16px; flex: none; }
+@media (max-width: 600px) {
+  .email-card { padding: var(--s4); }
+}
+.email-card .email-text { word-break: normal; overflow-wrap: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) {
+  .email-card .email-text { font-size: .82rem; padding: 9px 10px; }
+  .email-card .copy-row .btn { padding: 8px 12px; }
+}
