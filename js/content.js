@@ -81,7 +81,7 @@ window.SITE = {
      To replace it, put a new MP3 in assets/audio/ and change "file" and "duration".
      Leave file "" to hide the player. */
   featuredAudio: {
-    title: "A short lecture by the Sheik",
+    title: "Pataki Adua (The Importance of Prayer)",
     file: "assets/audio/short-lecture.mp3",
     duration: "0:29"
   },
