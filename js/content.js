@@ -133,7 +133,8 @@ window.SITE = {
     nameEnglish: "Mu'assasatu Hasby Rabby for Arabic and Islamic Studies",
     city: "Lagos, Nigeria",
     description: "",           // 1–3 sentences about the Madrasah
-    headerImage: "",           // e.g. "assets/images/madrasah/building.jpg"
+    headerImage: "assets/images/mosque/mihrab.jpg",        // banner at the top of the Madrasah page
+    cardImage: "assets/images/mosque/mihrab-thumb.jpg",    // picture on the homepage card
     address: "93 Suberu Oje Road, Casso, Lagos State",
     mapsUrl: "https://maps.app.goo.gl/WgemdCGoWvHT1ci18",
     programmes: [
