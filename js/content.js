@@ -101,7 +101,7 @@ window.SITE = {
   /* ---------- Hasby Robby Global Family ----------
      Official spelling: "Hasby Robby" (confirmed by the client).            */
   hasbyRobby: {
-    tagline: "A prayer group associated with Sheik Ebunoluwapo Al-Hareery.",
+    tagline: "Hasby Robby Global Family is the prayer group of Sheik Ebunoluwapo Al-Hareery. Members gather at Masjid Hasby Rabby in Casso, Lagos.",
     description: "",           // 1–3 sentences about the group
     headerImage: "assets/images/mosque/prayer-hall.jpg",   // banner at the top of the page
     cardImage: "assets/images/mosque/exterior-thumb.jpg",  // picture on the homepage card
