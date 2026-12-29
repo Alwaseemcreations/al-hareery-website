@@ -626,3 +626,23 @@ dialog.lightbox .icon-btn { position: fixed; top: 16px; right: 16px; }
 .mosque-photo img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); }
 .two-col:has(.mosque-photo) { align-items: center; }
 dialog.lightbox::backdrop { background: rgba(6, 10, 26, .9); }
+
+/* Da'wah journeys */
+.journey { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--s5); align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s4); }
+.journey + .journey { margin-top: var(--s5); }
+.journey-main { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; display: block; }
+.journey-main img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.journey-body h3 { font-size: 1.6rem; margin: 0 0 6px; }
+.journey-place { display: flex; align-items: center; gap: 6px; color: var(--muted); margin: 0 0 var(--s3); }
+.journey-place svg { width: 18px; height: 18px; color: var(--gold); flex: none; }
+.journey-thumbs { grid-template-columns: repeat(2, 1fr); margin-top: var(--s3); }
+.journey .credit { margin-top: var(--s3); text-align: left; }
+.journey-teaser { display: grid; grid-template-columns: 220px 1fr; gap: var(--s4); align-items: center; text-decoration: none; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); transition: box-shadow .2s ease, transform .2s ease; }
+.journey-teaser:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.journey-teaser img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.journey-teaser h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 4px 0 8px; }
+.journey-link { color: var(--gold); font-weight: 700; }
+@media (max-width: 800px) {
+  .journey { grid-template-columns: 1fr; }
+  .journey-teaser { grid-template-columns: 1fr; }
+}

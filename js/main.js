@@ -493,6 +493,33 @@
     lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
   }
 
+  function renderJourneys() {
+    var J = (S.journeys || []).filter(function (j) { return j.photos && j.photos.length; });
+    var list = $("#journeys-list");
+    if (list) {
+      if (!J.length) { (list.closest("[data-hide-empty]") || list).hidden = true; }
+      else list.innerHTML = J.map(function (j) {
+        var main = j.photos[0], rest = j.photos.slice(1);
+        return '<article class="journey">' +
+          '<button type="button" class="journey-main" data-lightbox="' + esc(main.src) + '" data-alt="' + esc(main.alt) + '"><img src="' + esc(main.thumb || main.src) + '" srcset="' + esc(main.thumb || main.src) + ' 640w, ' + esc(main.src) + ' 1280w" sizes="(max-width: 800px) 100vw, 60vw" alt="' + esc(main.alt) + '" loading="lazy" width="1280" height="854"></button>' +
+          '<div class="journey-body">' + (j.date ? '<span class="card-when">' + esc(j.date) + "</span>" : "") +
+          "<h3>" + esc(j.title) + "</h3>" + '<p class="journey-place">' + I.pin + esc(j.place) + "</p>" +
+          (j.description ? "<p>" + esc(j.description) + "</p>" : "") +
+          (rest.length ? '<div class="gallery journey-thumbs">' + rest.map(function (p) {
+            return '<button type="button" data-lightbox="' + esc(p.src) + '" data-alt="' + esc(p.alt) + '"><img src="' + esc(p.thumb || p.src) + '" alt="' + esc(p.alt) + '" loading="lazy" width="320" height="320"></button>';
+          }).join("") + "</div>" : "") +
+          (j.credit ? '<p class="credit">' + esc(j.credit) + "</p>" : "") + "</div></article>";
+      }).join("");
+    }
+    var teaser = $("#home-journey");
+    if (teaser) {
+      if (!J.length) { teaser.hidden = true; return; }
+      var j = J[0], img = $("img", teaser);
+      if (img) { img.src = j.photos[0].thumb || j.photos[0].src; img.alt = j.photos[0].alt; }
+      var t = $("[data-journey-title]", teaser); if (t) t.textContent = j.title + ": " + j.place;
+    }
+  }
+
   function renderHasbyRobby() {
     var H = S.hasbyRobby; if (!H) return;
     headerImage(".page-hero[data-hero='hasby']", H.headerImage);
@@ -637,6 +664,7 @@
   renderBooks();
   renderHasbyRobby();
   renderMadrasah();
+  renderJourneys();
   renderPrayerBook();
   renderHomeExtras();
   renderPanelImages();

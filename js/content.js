@@ -147,6 +147,24 @@ window.SITE = {
   },
 
   /* ---------- Hasby Rabby Islamic Global Foundation ---------- */
+  /* ---------- Da'wah journeys (newest first) ----------
+     Each trip: title, place, date (optional), description (optional),
+     photos (first one is the main photo), credit (optional). */
+  journeys: [
+    {
+      title: "Da’wah Movement",
+      place: "Abidjan, Côte d’Ivoire",
+      date: "",
+      description: "",
+      credit: "Photos: Titilope Photography",
+      photos: [
+        { src: "assets/images/journeys/abidjan-hall.jpg", thumb: "assets/images/journeys/abidjan-hall-thumb.jpg", alt: "A full mosque in Abidjan listening to the Sheik's lecture" },
+        { src: "assets/images/journeys/abidjan-lecture.jpg", thumb: "assets/images/journeys/abidjan-lecture-thumb.jpg", alt: "The Sheik delivering a lecture to the congregation in Abidjan" },
+        { src: "assets/images/journeys/abidjan-lectern.jpg", thumb: "assets/images/journeys/abidjan-lectern-thumb.jpg", alt: "The Sheik at the lectern in Abidjan, Côte d'Ivoire" }
+      ]
+    }
+  ],
+
   hrigf: {
     name: "Hasby Rabby Islamic Global Foundation (HRIGF)",
     description: ""            // 1–3 sentences, shown on the About page
